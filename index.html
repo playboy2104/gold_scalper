@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gilbert's Academy — Gold (XAUUSD) Scalping Mastery</title>
+<style>
+  :root{
+    --accent:#8a7440; --accent-soft:#e8e2d4; --ink:#3a3a3c; --soft:#6e6e73;
+    --bg:#f2f1ee; --card:#fafaf8; --border:#dcdad4; --green:#5f7f6a; --red:#9c5f5a;
+    --shadow:0 4px 14px rgba(60,55,40,.07); --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.75}
+  .container{max-width:880px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:'Segoe UI',Helvetica,sans-serif}
+
+  nav{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+  .nav-inner{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .logo{font-family:'Segoe UI',sans-serif;font-size:1.15rem;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:.3px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;color:var(--soft);padding:7px 13px;border-radius:8px;font-family:'Segoe UI',sans-serif;font-weight:500;font-size:.9rem;cursor:pointer}
+  .nav-links a:hover{background:var(--accent-soft);color:var(--ink)}
+  .nav-links a.active{background:var(--accent);color:#fff}
+
+  .hero{padding:70px 20px 55px;text-align:center;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#eeede9,var(--bg))}
+  .hero h1{font-size:2rem;font-weight:600;color:#454545;margin-bottom:16px}
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero p{max-width:600px;margin:0 auto 26px;color:var(--soft);font-size:1.05rem}
+  .badge{display:inline-block;background:var(--card);border:1px solid var(--border);color:var(--accent);padding:5px 15px;border-radius:20px;font-family:'Segoe UI',sans-serif;font-size:.82rem;margin-bottom:18px;letter-spacing:.5px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:11px 28px;border-radius:9px;text-decoration:none;font-weight:600;border:none;cursor:pointer;font-family:'Segoe UI',sans-serif;font-size:.95rem;transition:.2s}
+  .btn:hover{background:#7a6535}
+  .btn-outline{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+  section{padding:50px 0}
+  .section-title{text-align:center;font-size:1.45rem;font-weight:600;margin-bottom:6px;color:#454545}
+  .section-sub{text-align:center;color:var(--soft);margin-bottom:32px;font-size:.95rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid var(--border)}
+  .card h3{font-size:1rem;margin-bottom:8px;color:#4d4d4d}
+  .card p{color:var(--soft);font-size:.88rem}
+  .card .num{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-family:'Segoe UI',sans-serif;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;margin-bottom:10px;font-size:.85rem}
+
+  .progress-wrap{background:var(--card);border-radius:var(--radius);padding:16px 22px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:26px;font-family:'Segoe UI',sans-serif;font-size:.92rem}
+  .progress-bar{height:9px;background:#e5e3dd;border-radius:6px;overflow:hidden;margin-top:9px}
+  .progress-fill{height:100%;background:var(--accent);border-radius:6px;transition:width .4s}
+
+  .module{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px;overflow:hidden}
+  .module-head{padding:15px 22px;background:#eeede9;font-family:'Segoe UI',sans-serif;font-weight:600;font-size:.95rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:#4d4d4d}
+  .module-head::after{content:'▾';color:var(--accent)}
+  .module.closed .lesson-row{display:none}
+  .lesson-row{display:flex;justify-content:space-between;align-items:center;padding:13px 22px;border-top:1px solid var(--border);cursor:pointer;transition:.15s;font-family:'Segoe UI',sans-serif}
+  .lesson-row:hover{background:#f1f0ec}
+  .lesson-row .title{font-weight:500;font-size:.92rem}
+  .lesson-row .status{font-size:.75rem;font-weight:600;padding:3px 11px;border-radius:14px;white-space:nowrap}
+  .status.done{background:#e3eae5;color:var(--green)}
+  .status.locked{background:#e8e7e3;color:#a0a09a}
+  .status.open{background:var(--accent-soft);color:var(--accent)}
+
+  .lesson-body{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:38px}
+  .lesson-body h2{font-size:1.4rem;margin-bottom:4px;color:#454545}
+  .lesson-meta{color:var(--soft);font-size:.85rem;margin-bottom:24px;font-family:'Segoe UI',sans-serif}
+  .lesson-text h4{font-family:'Segoe UI',sans-serif;color:var(--accent);margin:26px 0 10px;font-size:1.02rem}
+  .lesson-text p{margin-bottom:15px;color:#414143;font-size:.99rem}
+  .lesson-text strong{color:var(--accent)}
+  .lesson-text em{color:#57575b}
+  .keypoints{background:#efede7;border-radius:10px;padding:18px 24px;margin:24px 0}
+  .keypoints li{margin:7px 0 7px 18px;font-size:.93rem}
+  .keypoints strong{font-family:'Segoe UI',sans-serif;font-size:.85rem;color:var(--accent);letter-spacing:.5px}
+  .quiz{border:1px solid var(--border);border-radius:12px;padding:22px;margin-top:28px}
+  .quiz h3{font-size:1rem;margin-bottom:12px;color:#4d4d4d}
+  .quiz label{display:block;padding:10px 15px;border:1px solid var(--border);border-radius:9px;margin-bottom:9px;cursor:pointer;font-size:.93rem}
+  .quiz label:hover{background:#efede7}
+  .quiz input{margin-right:9px}
+  .feedback{margin-top:12px;font-family:'Segoe UI',sans-serif;font-weight:600;font-size:.92rem}
+  .correct{color:var(--green)} .wrong{color:var(--red)}
+  .lesson-nav{display:flex;justify-content:space-between;margin-top:28px;gap:12px;flex-wrap:wrap}
+  .locked-msg{background:#efe6e5;color:var(--red);padding:15px 20px;border-radius:10px;margin-bottom:18px;font-family:'Segoe UI',sans-serif;font-weight:600;font-size:.92rem}
+
+  .mentor{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);padding:34px}
+  .mentor img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid var(--accent-soft);background:#e5e3dd}
+  .mentor h3{font-size:1.3rem;margin-bottom:3px;color:#454545}
+  .mentor .role{color:var(--accent);font-weight:600;margin-bottom:14px;font-family:'Segoe UI',sans-serif;font-size:.9rem}
+  .mentor p{font-size:.95rem;color:#4a4a4d;margin-bottom:11px}
+
+  .checklist{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
+  .checklist h3{color:var(--accent);margin-bottom:10px;font-size:1.05rem}
+  .checklist li{margin:7px 0 7px 18px;font-size:.94rem}
+
+  .disclaimer{background:#efece6;border-left:4px solid var(--accent);padding:18px 24px;border-radius:10px;font-size:.88rem;color:var(--soft)}
+
+  footer{background:#3d3d3f;color:#b9b7b0;text-align:center;padding:32px 20px;margin-top:46px;font-size:.85rem}
+  footer strong{color:#d3c39a}
+
+  .view{display:none}.view.active{display:block}
+  @media(max-width:640px){.hero h1{font-size:1.45rem}.mentor{padding:22px}.lesson-body{padding:26px 20px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" onclick="go('home')">Gilbert's <span>Academy</span></a>
+    <div class="nav-links" id="navlinks">
+      <a data-page="home" class="active" onclick="go('home')">Home</a>
+      <a data-page="curriculum" onclick="go('curriculum')">Curriculum</a>
+      <a data-page="resources" onclick="go('resources')">Resources</a>
+      <a data-page="about" onclick="go('about')">About</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="view active" id="view-home">
+  <div class="hero">
+    <div class="badge">INTERMEDIATE → ADVANCED · SMART MONEY CONCEPTS</div>
+    <h1>Master <em>Gold (XAUUSD) Scalping</em><br>the Way Institutions Move It</h1>
+    <p>A complete sequential course taught by Gilbert Ronoh — liquidity, session behaviour, entry models, risk frameworks, and statistical validation. No hype. Just the model.</p>
+    <button class="btn" onclick="go('curriculum')">Begin the Course</button>
+    <button class="btn btn-outline" onclick="go('about')" style="margin-left:8px">Meet Your Mentor</button>
+  </div>
+  <section>
+    <h2 class="section-title">How This Course Is Built</h2>
+    <p class="section-sub">Sequential lessons. Quizzes gate progress. Nothing is skipped.</p>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Locked Sequencing</h3><p>Each lesson opens only after the previous quiz is passed — understanding compounds properly.</p></div>
+      <div class="card"><div class="num">2</div><h3>Gold-Specific</h3><p>Not generic SMC theory — models engineered around how gold actually delivers during London and New York.</p></div>
+      <div class="card"><div class="num">3</div><h3>Full Depth</h3><p>Every lesson explains the mechanics, the logic, the traps, and the exact execution rules.</p></div>
+      <div class="card"><div class="num">4</div><h3>Risk-First</h3><p>Professional frameworks: fixed fractional sizing, daily loss limits, expectancy, and validation.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- CURRICULUM -->
+<div class="view" id="view-curriculum">
+  <section>
+    <h2 class="section-title">Course Curriculum</h2>
+    <p class="section-sub">5 modules · 17 lessons · pass each knowledge check to unlock the next.</p>
+    <div class="progress-wrap">
+      <strong>Your Progress:</strong> <span id="progressText">0 / 17 lessons complete</span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div id="modules"></div>
+  </section>
+</div>
+
+<!-- LESSON -->
+<div class="view" id="view-lesson"><section><div id="lessonContent"></div></section></div>
+
+<!-- RESOURCES -->
+<div class="view" id="view-resources">
+  <section>
+    <h2 class="section-title">Trader's Resources</h2>
+    <p class="section-sub">Use these every single session. Discipline lives here.</p>
+    <div class="checklist"><h3>Session Map (all times New York)</h3>
+      <ul>
+        <li><strong>00:00–05:00 — Asia:</strong> range builds. Mark the Asia high and low precisely. This range is your liquidity map for the entire day.</li>
+        <li><strong>02:00–05:00 — London Open:</strong> the primary manipulation window. Expect a sweep of one Asia extreme followed by displacement.</li>
+        <li><strong>07:00–10:00 — NY Morning:</strong> Judas swing window and continuation toward the London-established draw.</li>
+        <li><strong>13:00–16:00 — NY Afternoon:</strong> lower-quality, lower-energy. Observe only unless an A+ setup appears.</li>
+        <li><strong>Red news (NFP, CPI, FOMC, Fed speakers):</strong> flat 15 minutes before, no new entries for 15 minutes after.</li>
+      </ul></div>
+    <div class="checklist"><h3>Pre-Trade Checklist — all must be YES</h3>
+      <ul>
+        <li>Is my daily bias written down, with a draw on liquidity and an invalidation level?</li>
+        <li>Which model am I trading — Model A (London sweep) or Model B (NY manipulation)?</li>
+        <li>Has liquidity actually been swept (Asia extreme, equal highs/lows, PDH/PDL)?</li>
+        <li>Is there genuine M1 displacement leaving an FVG — not a weak grind?</li>
+        <li>Am I buying in discount / selling in premium of the relevant dealing range?</li>
+        <li>Is the POI fresh (unmitigated)? Have I refined it to M1?</li>
+        <li>Risk ≤ 1% · stop beyond the sweep wick · minimum 2R to first partial?</li>
+        <li>Am I inside a killzone window and clear of red news?</li>
+        <li>Have I taken 2 losses or -2% today already? If yes — no trade.</li>
+      </ul></div>
+    <div class="checklist"><h3>Trade Journal Fields</h3>
+      <ul>
+        <li>Date · session · model (A/B) · instrument always XAUUSD</li>
+        <li>Bias + draw on liquidity + invalidation (written before entry)</li>
+        <li>Entry, stop, TP1, final target, actual R achieved</li>
+        <li>MAE / MFE (worst adverse excursion, best favourable excursion)</li>
+        <li>Checklist followed? Y/N · deviation from plan? describe it</li>
+        <li>Screenshot of the setup before entry and at exit</li>
+        <li>Weekly review: win rate, avg R, expectancy, best session, worst mistake</li>
+      </ul></div>
+    <div class="checklist"><h3>Position Size Formula</h3>
+      <ul>
+        <li>Position size = (Account × Risk%) ÷ (Stop distance in dollars × contract value)</li>
+        <li>Example: $10,000 × 1% = $100 risk. Stop = $4.00 (400 cents) away. On a standard 100 oz contract that's $400 per $4 → 0.25 lots. On 0.01-lot micro terms, scale accordingly.</li>
+        <li>Never widen the stop to "fit" a size you want. Size follows the stop, not the reverse.</li>
+      </ul></div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="view-about">
+  <section>
+    <h2 class="section-title">Meet Your Mentor</h2>
+    <p class="section-sub">The trader behind Gilbert's Academy.</p>
+    <div class="mentor">
+      <!-- ============================================================
+           ⭐⭐⭐ REPLACE 'profile.jpg' WITH YOUR PHOTO FILE NAME ⭐⭐⭐
+           Place the image file in the same folder as this HTML file.
+           ============================================================ -->
+      <img src="trader.png" alt="Gilbert Ronoh">
+      <div>
+        <h3>Gilbert Ronoh</h3>
+        <div class="role">Founder & Head Mentor — Gilbert's Academy</div>
+        <p>Gilbert is a full-time Smart Money Concepts trader specialising in intraday gold scalping. His work centres on one question: how is liquidity engineered on XAUUSD, and where is price being delivered? After thousands of sessions studying market structure, order flow logic, and session behaviour, he distilled a repeatable, rule-based scalping framework that he now teaches step by step.</p>
+        <p>His philosophy is <em>process over prediction</em>. The model tells you where to look, time tells you when, risk management keeps you alive, and the journal tells you the truth. Master each layer in order and the edge becomes a matter of arithmetic, not emotion.</p>
+        <p>📩 Contact: <strong>libertogriezman4@gmail.com</strong></p>
+      </div>
+    </div>
+    <div style="margin-top:28px" class="disclaimer">
+      <strong>Disclaimer:</strong> Gilbert's Academy provides educational content only. Nothing here constitutes financial advice and no trading results are guaranteed. Trading gold and other leveraged instruments carries a substantial risk of loss. Past behaviour of any setup does not ensure future results. Never trade money you cannot afford to lose.
+    </div>
+    <div style="margin-top:22px" class="checklist"><h3>Frequently Asked Questions</h3>
+      <ul>
+        <li><strong>Is this for beginners?</strong> The course starts at intermediate level — you should already understand candlesticks, basic support/resistance, and how to place orders on your platform.</li>
+        <li><strong>Do I need special software?</strong> Any platform with M1/M5/M15/H4 charting and a replay function (MT4/MT5, TradingView, cTrader) works. Replay is essential for the backtesting module.</li>
+        <li><strong>How long does it take?</strong> Most students complete one lesson per day over roughly three to four weeks, then spend 6–8 weeks backtesting before going live.</li>
+        <li><strong>Why gold only?</strong> Specialisation is the edge. Gold has a distinct personality — session-driven, liquidity-rich, news-sensitive — and mastering one instrument deeply beats knowing ten shallowly.</li>
+      </ul></div>
+  </section>
+</div>
+
+<footer>
+  <strong>Gilbert's Academy</strong> — Master Gold Scalping with Smart Money Concepts<br>
+  Educational content only · Not financial advice · © 2026 Gilbert Ronoh
+</footer>
+
+<script>
+/* ================= LESSON DATA (FULL DETAIL) ================= */
+const LESSONS=[
+/* ---- MODULE 1 ---- */
+{id:"m1l1",mod:1,title:"Why Gold Behaves Differently — The Character of XAUUSD",
+text:`<h4>The Instrument Itself</h4>
+<p>Gold is not a currency pair and it does not trade like one. XAUUSD is priced in US dollars per troy ounce, which means it is simultaneously a commodity, a monetary asset, and a fear gauge. Every session, it absorbs flows from three distinct groups: central banks and institutions managing monetary risk, macro funds positioning around yields and the dollar index (DXY), and retail/speculative flow that clusters around obvious levels. This cocktail produces the two traits every gold scalper must respect: <strong>violence and engineered liquidity</strong>.</p>
+<h4>Volatility Asymmetry</h4>
+<p>Gold does not distribute its movement evenly across the day. The Asia session typically builds a compressed range — often only $4 to $8 wide. London opens and gold can expand that entire range within 30–60 minutes. New York frequently delivers a second expansion, often the largest of the day, especially around 08:30–09:30 NY when US data drops and equities/futures open. A scalper who treats all hours equally will be chopped to pieces outside the expansions and arrive late to the real moves. Your entire business model is built around these expansion windows.</p>
+<h4>Liquidity Profile</h4>
+<p>Because gold is heavily retailed and heavily leveraged, stop-losses cluster in extremely predictable places: just above round numbers ($5/$10 increments like 2650, 2655, 2660), just above/below the Asia high and low, beneath yesterday's low, above yesterday's high, and at obvious equal highs and lows on every timeframe. Smart money algorithms engineer moves through these pools because resting stop orders are the liquidity needed to fill large positions. This is why gold so often <em>sweeps a level by $3–$8 and then reverses violently</em> — the sweep was the point, not the trend.</p>
+<h4>Sensitivity to Macro</h4>
+<p>Gold has an inverse relationship with real yields and a sensitive relationship with the dollar. CPI prints, Fed decisions, NFP, and even scheduled Fed speaker appearances can move gold $20–$50 in minutes. Spreads blow out from ~20–30 cents to $1–$5+ during these events, stops get filled with severe slippage, and technical structure becomes meaningless for short windows. The professional response is not to predict the news — it is to <strong>be flat during it</strong> and trade the reaction afterwards, when the liquidity event has completed and normal delivery resumes.</p>
+<h4>Spread & Cost Reality</h4>
+<p>Scalping economics are dominated by costs. With a typical 25–40 cent spread on gold, a scalp targeting $3 (roughly 30 pips in gold terms) is paying ~10% of its target in spread. This is why the course insists on minimum 2R setups and why trades outside killzones — where spreads widen and movement dies — are mathematically losing propositions even before your edge is considered. Calculate your costs honestly: if your average winner is $6 and your costs are $0.40 per round trip plus commissions, costs are consuming a real percentage of your expectancy.</p>`,
+keys:["Gold's movement is concentrated in London and NY expansion windows","Sweeps of obvious levels then violent reversals are the signature behaviour","Never trade through red-folder news — be flat, then trade the reaction","Spread costs demand a minimum 2R filter on every scalp"],
+quiz:{q:"Why does gold so often sweep a level by several dollars and then reverse?",o:["Random noise with no explanation","The sweep collects resting stop liquidity that large players need to fill positions","Because retail traders are always right"],a:1}},
+
+{id:"m1l2",mod:1,title:"SMC Core Vocabulary — Structure, Liquidity, and Imbalance",
+text:`<h4>Market Structure: BOS and CHoCH</h4>
+<p>Market structure is the skeleton of everything in this course. A <strong>Break of Structure (BOS)</strong> occurs when price closes decisively beyond a prior swing point <em>in the direction of the prevailing trend</em> — a higher high above a higher high in an uptrend. It confirms continuation: the trend's order flow is still dominant. A <strong>Change of Character (CHoCH)</strong> occurs when price breaks structure <em>against</em> the prevailing trend — the first lower-low in an uptrend, for example. A CHoCH is not a confirmed reversal; it is a <strong>warning</strong> that the previous order flow may have been exhausted. The sequence matters: CHoCH first, then displacement, then a BOS in the new direction <em>confirms</em> the reversal. Traders who treat every CHoCH as a reversal entry get destroyed in strong trends.</p>
+<h4>Liquidity — The Fuel of Every Move</h4>
+<p>Liquidity is simply clusters of resting orders: buy-stops above highs, sell-stops below lows, plus the pending orders traders leave at obvious levels. Classify it precisely:</p>
+<p><em>Buy-side liquidity (BSL)</em> rests above old highs, equal highs, trendline touches, and round numbers. <em>Sell-side liquidity (SSL)</em> rests below old lows, equal lows, and range bottoms. <em>Internal liquidity</em> sits between the current range extremes (older intraday highs/lows inside a larger range). <em>External liquidity</em> sits at the true range extremes — the levels that, when taken, usually complete a larger move. The core SMC insight: <strong>price moves from liquidity pool to liquidity pool</strong>. It does not move in straight lines for your benefit; it moves to where orders rest.</p>
+<h4>Order Blocks and Fair Value Gaps</h4>
+<p>An <strong>order block (OB)</strong> is the last opposite-direction candle before a displacement move — the footprint of the institutional order that launched it. It matters only when it is <em>unmitigated</em> (price has not yet returned to it) and when it caused a BOS or MSS. A <strong>Fair Value Gap (FVG)</strong> is a three-candle inefficiency: the wick of candle one does not overlap the wick of candle three, leaving a gap in delivered price. Algorithmic price delivery tends to revisit these gaps. Both are <em>entry tools</em>, not signals — they only mean something after liquidity has been swept and displacement has occurred.</p>
+<h4>Premium and Discount</h4>
+<p>Take any dealing range (say, the current H4 range). Split it at 50%. The upper half is <strong>premium</strong> — expensive; this is where shorts are sought. The lower half is <strong>discount</strong> — cheap; where longs are sought. The rule is mechanical: <strong>in a bullish narrative, only seek long entries in discount; in a bearish narrative, only seek shorts in premium.</strong> Buying a bullish OB located in premium is one of the most common intermediate errors — the trade is fighting the pricing logic of the entire model.</p>`,
+keys:["BOS confirms continuation; CHoCH is only a warning of possible reversal","Price travels between liquidity pools — highs and lows are the fuel","Order blocks and FVGs are entry tools valid only after a sweep + displacement","Buy in discount, sell in premium — always relative to the dealing range"],
+quiz:{q:"What is required to CONFIRM a reversal after a CHoCH?",o:["Nothing — a CHoCH alone is the entry signal","Displacement followed by a BOS in the new direction","A news event"],a:1}},
+
+{id:"m1l3",mod:1,title:"Top-Down Analysis — H4 Narrative, M15 Story, M1 Execution",
+text:`<h4>Why Timeframe Hierarchy Matters</h4>
+<p>The single most consistent cause of losing scalps is taking an M1 signal that contradicts everything above it. Top-down analysis prevents this. Each timeframe has a specific job, and the jobs never overlap: <strong>H4 defines the range and the destination, M15 defines today's story, M1 defines the entry.</strong> When you skip layers, you trade noise with no context. When you follow them in order, an M1 setup is no longer a gamble — it is the final confirmation of a thesis built on higher ground.</p>
+<h4>Step 1 — H4: The Dealing Range</h4>
+<p>Open the H4 chart and ask three questions. <em>First: where is the current dealing range?</em> Identify the most recent significant swing high and swing low — the boundaries between which price is currently delivering. <em>Second: where does the range sit relative to the larger structure?</em> Is this range forming at the high of a weekly expansion (potential distribution) or at the low of a decline (potential accumulation)? <em>Third: where is the obvious liquidity?</em> Mark the H4 equal highs, equal lows, old highs/lows. These pools are candidate destinations — the <strong>draw on liquidity</strong> — for the coming sessions. Write down the range: "Price is delivering between 2615 and 2660; equal lows at 2618 are the most likely draw if sell-side is taken first."</p>
+<h4>Step 2 — M15: The Intraday Story</h4>
+<p>Zoom to M15 and read what the day has done <em>so far</em>: has Asia built a range? Has London already swept something? Is there a CHoCH on M15 indicating the day's direction? The M15 chart tells you which half of the H4 range price is currently operating in — are we in discount building a long scenario, or in premium building a short? By the time your killzone arrives, you should be able to state the day's story in one sentence: "Asia range was swept at the lows during early London, M15 CHoCH up, draw is the Asia high and the H4 equal highs above."</p>
+<h4>Step 3 — M1: Execution Only</h4>
+<p>Only now do you descend to M1 — and M1 is used for exactly two things: identifying the <strong>displacement and MSS</strong> after a sweep, and pinpointing the <strong>FVG or order block</strong> for the entry. M1 is never used to form bias. The M1 chart is where the smallest noise and most violent fake-outs live; it is a surgical tool, not a telescope. If you find yourself "reading structure" on M1 for hours, you have inverted the hierarchy — go back up.</p>
+<h4>Pre-Session Routine</h4>
+<p>Every day before London: mark H4 range and liquidity, mark yesterday's high/low, mark Asia high/low, write your bias and invalidation in one sentence, and identify your two candidate scenarios (sweep of Asia lows → longs toward the highs; sweep of Asia highs → shorts toward the lows). When either scenario plays out, you execute the model. When neither plays out, you do nothing. <strong>Having two prepared scenarios and no-trade conditions is what separates a professional process from guessing.</strong></p>`,
+keys:["H4 = range and destination · M15 = today's story · M1 = entry only","Never form bias on M1 — it is a surgical execution timeframe","Prepare two scenarios and explicit no-trade conditions before the session","State your bias in one sentence with an invalidation level"],
+quiz:{q:"What are the ONLY two legitimate uses of the M1 chart in this course?",o:["Forming bias and predicting weekly direction","Identifying displacement/MSS after a sweep and pinpointing the FVG/OB entry","Entertainment during the Asia session"],a:1}},
+
+/* ---- MODULE 2 ---- */
+{id:"m2l1",mod:2,title:"Gold Killzones — Session Personality and the Asia Range",
+text:`<h4>The Asia Range: Your Daily Map</h4>
+<p>From roughly 00:00 to 05:00 New York time, gold trades in a compressed, low-energy range — typically $4–$8 wide. This range looks boring, and that is precisely its function: it is where the market <strong>builds liquidity</strong>. Traders who buy the Asia low and short the Asia high place stops just beyond those extremes. Breakout traders add more orders. By the time London opens, there are dense pools of resting stops just above the Asia high and just below the Asia low. <strong>The Asia high and low are the two most important lines you draw every single day.</strong></p>
+<h4>London Open (02:00–05:00 NY): The Manipulation Window</h4>
+<p>When London liquidity arrives, genuine institutional flow enters gold. The classic behaviour: price drives through one side of the Asia range — often with an aggressive-looking thrust that convinces breakout traders the "real move" is underway — sweeps the stops, and then reverses with genuine displacement in the opposite direction. This is the London <strong>Judas swing</strong>. Two patterns repeat constantly: the sweep of Asia lows followed by expansion upward (taking out Asia high and beyond), and the mirror image at the highs. Your job in this window is not to predict which side — it is to <em>wait for the sweep, then demand proof</em> (M1 displacement + MSS) before committing. If London runs the range without a clean reversal, that itself is information: the breakout may be the day's true direction, and the continuation may deliver into the H4 draw.</p>
+<h4>NY Morning (07:00–10:00 NY): The Delivery Window</h4>
+<p>New York frequently opens with one more manipulation — a sharp move against the true direction (the NY Judas swing), often engineered around the 08:30 data window even on news-free days — followed by the day's most energetic expansion. The NY session commonly delivers price toward the draw established by London's behaviour. If London swept the lows and displaced upward, the draw is likely the Asia high / London high / H4 equal highs, and NY morning is where that delivery often completes. Model B (taught in Module 3) lives entirely in this window.</p>
+<h4>The Dead Zones</h4>
+<p>Between killzones — mid-Asia, the London lunch lull, late NY afternoon — gold's spreads widen relative to movement, structure becomes choppy, and sweeps of minor internal levels produce no displacement. Trades taken in dead zones are statistically the worst performers in every journal we review. The professional discipline is blunt: <strong>outside the windows, you observe and take notes. You do not trade.</strong> Observation during dead zones is not wasted time; it is where you build the pattern recognition that makes killzone execution instinctive.</p>`,
+keys:["Mark the Asia high and low every day — they are the day's liquidity map","London: sweep of one Asia extreme, then demand displacement before entry","NY morning: second manipulation + the day's strongest delivery","Outside killzones: observe and journal, never trade"],
+quiz:{q:"What is the primary function of the Asia range for your trading?",o:["It's a trending session to trade aggressively","It builds the liquidity pools that London and NY will sweep — your daily map","It determines monthly direction"],a:1}},
+
+{id:"m2l2",mod:2,title:"Bias and the Draw on Liquidity — Building a Tradeable Thesis",
+text:`<h4>What a Bias Actually Is</h4>
+<p>A bias is not a feeling, a gut read, or an opinion from social media. A professional bias is a <strong>statement with three components</strong>: a direction, a destination (the draw on liquidity), and an invalidation level. Example: "Bias long while price holds above 2642; draw is the equal highs at 2668–2670; invalidated if M15 closes decisively below 2642." If any of the three components is missing, you do not have a bias — you have a hope. The invalidation is what makes it professional: it defines, in advance, the exact condition under which you are wrong, which transforms losses from emotional wounds into routine business costs.</p>
+<h4>How the Draw Is Identified</h4>
+<p>The draw on liquidity is the price level the market is most likely being <em>delivered toward</em>. Candidates, in rough priority order:</p>
+<p><em>1. Unfilled imbalances:</em> a fresh H4/M15 FVG below or above price acts as a magnet — algorithms tend to rebalance inefficiencies. <em>2. Old highs/lows:</em> yesterday's high/low, last week's high/low, and the current H4 range extremes carry dense resting liquidity. <em>3. Equal highs/lows:</em> engineered double-tops/bottoms are the most obvious pools on the chart — and the most commonly raided. <em>4. Trendline liquidity:</em> long, obvious diagonal trendlines accumulate stops along their length.</p>
+<p>Choose the draw that the current structure is <em>pointing toward</em>: if M15 has been making higher lows after sweeping a major low, and an unfilled FVG sits above alongside equal highs, the weighted draw is upward. When conflicting signals pull both directions with equal force — that is a legitimate "no bias" day, and no-bias days are for sitting out.</p>
+<h4>Bias + Session Logic</h4>
+<p>Your bias is refined by session behaviour. A bullish bias during London means you are hunting the <strong>sell-side sweep of Asia lows</strong> as your entry context — the manipulation that occurs <em>before</em> delivery in your direction. A bullish bias during NY means you are waiting for the NY Judas swing to complete below the London lows before continuation. The bias tells you which liquidity you <em>want</em> to see taken; the model tells you what must happen after it is taken for you to act.</p>
+<h4>Writing the Daily Plan</h4>
+<p>Before London, write four lines: (1) bias and its logic, (2) the draw, (3) invalidation, (4) the exact scenario that triggers a trade (e.g., "sweep of Asia low 2631 + M1 MSS up + retrace into the 2632–2634 FVG"). This written plan is your contract. During the heat of the killzone, when gold is moving $5 in a minute, the trader with a written plan executes; the trader without one negotiates with his emotions in real time and loses.</p>`,
+keys:["A valid bias = direction + draw on liquidity + invalidation level","Draws: unfilled FVGs, old highs/lows, equal highs/lows, trendline liquidity","The bias tells you which liquidity you WANT swept; the model tells you when to act","Write the daily plan before the session — bias, draw, invalidation, trigger"],
+quiz:{q:"Which of the following is a complete, professional bias?",o:["'Gold feels bullish today'","'Long while above 2642, draw = equal highs at 2668, invalidated below 2642'","'Everyone on Twitter is short so I'm long'"],a:1}},
+
+{id:"m2l3",mod:2,title:"Liquidity Sweeps and Displacement — Reading Institutional Intent",
+text:`<h4>Anatomy of a Sweep</h4>
+<p>A liquidity sweep (stop hunt, raid, "purge") is a push through a level where stops rest, followed by failure. The mechanics: price trades above the Asia high — breakout buyers enter, short sellers get stopped (their buy-stops add fuel), price wicks $3–$8 beyond the level — and then sellers of real size enter into that purchased liquidity and price collapses back through the level. On the chart it appears as a wick that "shouldn't have happened." The wick is the transaction: <strong>large players needed the orders resting above that high to fill size, and once filled, they have no reason to continue the move.</strong> This is why sweeps are the highest-value context in scalping: they show you, in real time, where institutions transacted.</p>
+<h4>What Makes a Sweep Valid</h4>
+<p>Not every wick through a level is a sweep. A valid sweep has these qualities: it takes <strong>an obvious, prepared-for level</strong> (Asia extreme, equal highs/lows, PDH/PDL — not a random minor M1 swing); it does so <strong>quickly</strong>, often in one to three candles rather than a slow multi-candle crawl; and critically, <strong>price rejects it fast</strong> — returning through the level within minutes, not chopping around beyond it. A slow, grinding push through a level that then consolidates beyond it is usually <em>genuine breakout absorption</em>, not a sweep. This distinction is the difference between the best trade of the day and getting run over.</p>
+<h4>Displacement: The Proof of Intent</h4>
+<p>After the sweep, you demand <strong>displacement</strong>: an energetic, large-bodied move away from the swept level that leaves an FVG in its wake. Displacement is the fingerprint of institutional order flow — retail cannot move price like that, and algorithms delivering price intentionally leave inefficiencies behind. The contrast matters: a displacement candle is a full-bodied $3–$6 M1 candle sequence; a "weak grind" is overlapping small candles that drift. <strong>When the sweep is followed by a weak grind, the sweep has failed — stand down.</strong> The sequence sweep → displacement is the model's ignition; both must be present, in that order.</p>
+<h4>MSS: The Structural Confirmation</h4>
+<p>Displacement should also accomplish a <strong>Market Structure Shift</strong>: after sweeping Asia lows, displacement upward must break and close above the most recent M1 lower-high — flipping M1 structure bullish. This is your confirmation that the reversal has structural legs, not just momentum. The full professional sequence is therefore: <strong>sweep → displacement → MSS → retrace into the displacement's FVG → entry.</strong> Every element is objectively checkable. There is no subjectivity, no "feeling" — if the sequence has not completed, you are watching, not trading.</p>
+<h4>The Trap to Internalise</h4>
+<p>Beginners see a sweep and enter immediately, at the wick's extreme, with a wide stop, hoping for reversal. Professionals wait for the sweep to <em>complete</em> — displacement and MSS included — and then enter on the <em>retrace</em>, with a tight stop behind the origin of displacement. The beginner gets a similar entry price with triple the risk; the professional gets confirmation plus superior R:R. Patience after the sweep is where the entire edge lives.</p>`,
+keys:["A sweep takes an obvious level quickly and rejects fast — slow grinds through levels are breakouts, not sweeps","Displacement (energetic move leaving an FVG) proves institutional intent","Full sequence: sweep → displacement → MSS → retrace into FVG → entry","Enter on the retrace with a tight stop, never at the wick's extreme"],
+quiz:{q:"Price slowly grinds through the Asia high over 6 candles and consolidates just above it. What is this?",o:["A classic liquidity sweep — short immediately","Likely genuine breakout absorption — do not fade it; stand down or reassess bias","Guaranteed reversal in 5 minutes"],a:1}},
+
+/* ---- MODULE 3 ---- */
+{id:"m3l1",mod:3,title:"Model A — The London Sweep Entry (Complete Playbook)",
+text:`<h4>Model A: Step by Step</h4>
+<p><strong>Preparation (before 02:00 NY):</strong> Mark the Asia high and low. Mark yesterday's high/low. Write your bias, draw, and invalidation (Lesson 2.2). Identify which Asia extreme sits closer to your draw — that tells you which sweep you are hoping to see: bullish bias → waiting for the Asia <em>low</em> sweep; bearish bias → the Asia <em>high</em> sweep.</p>
+<p><strong>Step 1 — Wait for the sweep.</strong> London drives through one Asia extreme. Do nothing. Note how it does it: fast wick = candidate sweep; slow crawl = potential real breakout (stand down).</p>
+<p><strong>Step 2 — Demand displacement.</strong> Within minutes of the sweep, look for an energetic opposite move: full-bodied M1 candles, $2–$5 of movement, leaving a visible FVG. No displacement within a reasonable window (~10–15 min)? Setup void.</p>
+<p><strong>Step 3 — Require the MSS.</strong> The displacement must break and close above the last M1 lower-high (for longs) — structure flips. This is non-negotiable; it filters out half the failed sweeps.</p>
+<p><strong>Step 4 — Entry on the retrace.</strong> Set a limit order inside the FVG created by displacement — ideally its lower half (for longs), or at the origin order block if price returns deeper. The entry is <em>passive</em>: you place it and let price come to you. Chasing the displacement candle mid-body destroys your R:R.</p>
+<p><strong>Step 5 — Stop placement.</strong> Below the sweep wick's extreme with a small buffer ($0.50–$1.00 on gold) — never inside the wick, never at the FVG edge. The sweep extreme is the level that, if broken, proves the raid wasn't a raid.</p>
+<p><strong>Step 6 — Targets.</strong> TP1: the opposite Asia extreme or the nearest internal liquidity — take partials here (50%+), move stop to break-even. Final target: the daily draw on liquidity. Minimum viable R to TP1 is 2R; if the geometry doesn't offer 2R, skip the trade — there will be another window tomorrow.</p>
+<h4>Worked Example (Structure)</h4>
+<p>Asia range: 2650.00 high / 2644.00 low. Bias long, draw = equal highs 2662. London at 03:15 drives to 2641.80 (sweep of the Asia low by $2.20), then displaces upward in three full-bodied M1 candles to 2647, leaving an FVG at 2644.00–2645.20 and breaking the M1 lower-high at 2645.50 (MSS). You place a long limit at 2644.60, stop at 2640.80 (below the sweep wick plus buffer), TP1 at 2650 (opposite range extreme ≈ 4.3R), final target 2662. Price retraces into the FVG at 03:40, fills you, delivers to TP1 in 25 minutes, partials taken, runner to the draw.</p>
+<h4>Failure Conditions and Management</h4>
+<p>Exit the full position immediately (not at a loss level you "hope" recovers) if: price closes back below the displacement origin, re-sweeps the wick and closes beyond it, or the trade stalls for ~15+ minutes without reaching TP1. Model A fails roughly 40–55% of the time even when executed perfectly — the edge lives in the R multiple of winners, not in the win rate. Expect losing sequences; the risk framework (Module 4) is designed so they are survivable.</p>`,
+keys:["Preparation is done before London: levels marked, bias written, trigger defined","Sweep → displacement → MSS → passive FVG limit entry — in that strict order","Stop beyond the sweep wick + buffer; TP1 at opposite extreme, partials + break-even","Skip any instance where geometry offers less than 2R to TP1"],
+quiz:{q:"In Model A, when exactly do you place your entry order?",o:["Market-buy the moment the Asia low is swept","As a passive limit order inside the displacement's FVG, after MSS confirms","Whenever you 'feel' price is ready"],a:1}},
+
+{id:"m3l2",mod:3,title:"Model B — The New York Manipulation Entry (Complete Playbook)",
+text:`<h4>Why NY Opens with a Lie</h4>
+<p>The New York morning (07:00–10:00 NY) frequently begins with the <strong>Judas swing</strong> — a sharp, convincing move <em>against</em> the true direction of the day. Why it happens: NY open concentrates a second wave of institutional flow; before committing to the day's real delivery, that flow takes the nearest liquidity pool — which is almost always the London session high or low, plus the stops accumulated around them. If London swept Asia lows and rallied, London's low is now a protected level full of late long stops — a perfect target for one final raid before the continuation upward. Recognising this pattern transforms NY from "chaotic news session" into your second, statistically strong window.</p>
+<h4>Model B: Step by Step</h4>
+<p><strong>Step 1 — Establish the London narrative.</strong> By NY open you should know: what London swept, the direction of London's displacement, and the draw it established. If London gave a clean Model A that's already delivered, Model B may be a continuation entry. If London was choppy, NY often becomes the day's <em>primary</em> manipulation — a second chance at the same thesis.</p>
+<p><strong>Step 2 — Define the NY manipulation level.</strong> Typically the London low (bullish thesis) or London high (bearish thesis), or the pre-NY consolidation extreme. This is where the Judas swing should terminate.</p>
+<p><strong>Step 3 — Wait for the raid.</strong> NY open drives against the London direction, sweeps that level. Same filters as Model A: fast wick through, fast rejection. A sustained break-and-hold beyond the level means your London thesis may be wrong — reassess, don't force.</p>
+<p><strong>Step 4 — Displacement + MSS on M1.</strong> Identical requirements to Model A. Note that NY displacement tends to be even more violent than London's — entries must still be passive limit orders inside the FVG, never chased.</p>
+<p><strong>Step 5 — Targets.</strong> TP1: the London session's opposing extreme (e.g., London high for a bullish Model B). Final target: the H4 draw. Because NY expansion is energetic, runners frequently deliver several R beyond TP1 — this is where the "hold the runner" discipline pays for the whole week.</p>
+<p><strong>Step 6 — Timing discipline.</strong> If the setup hasn't triggered by ~10:00–10:30 NY, the window is closing and the manipulation/delivery pattern degrades. No setup by then = done for the morning. Forcing late entries is how a good model bleeds.</p>
+<h4>News Interaction</h4>
+<p>On days with 08:30 or 10:00 red-folder releases, Model B splits into two variants: <em>pre-news</em> (enter only if the full sequence completed ≥15 min before the release, take TP1 early and reduce to a token runner) and <em>post-news</em> (flat through the release, then apply the model to the reaction: the news spike often IS the sweep, and the post-spike displacement + MSS is your trigger). Never hold a full-size scalp through the release itself — spread blowout and slippage make stop placement meaningless.</p>
+<h4>Choosing Between Models</h4>
+<p>Some days both models fire (London reversal + NY continuation) — excellent days. Some days only one appears. Some days neither: no clean sweep anywhere — the professional's most common "trade" is <strong>no trade</strong>. Track them separately in your journal; most traders find one model personally suits their temperament and hours better, and specialising in one while staying aware of the other is a legitimate professional choice.</p>`,
+keys:["NY frequently opens with a Judas swing that raids London's protected levels","Same strict sequence as Model A: sweep → displacement → MSS → passive FVG entry","Flat through red news; the post-news spike often serves as the sweep itself","No valid setup by ~10:00–10:30 NY = the morning is over — enforce it"],
+quiz:{q:"On an 08:30 CPI day, the professional Model B approach is…",o:["Enter full size 1 minute before the release for maximum opportunity","Stay flat through the release, then apply the model to the post-news reaction","Close the platform until tomorrow"],a:1}},
+
+{id:"m3l3",mod:3,title:"Entry Refinement — M5/M1 POIs, Freshness, and Confluence",
+text:`<h4>Why Refinement Determines Profitability</h4>
+<p>Two traders take the same directional call. One enters "somewhere at the order block" on M15 with a $8 stop; the other refines to the exact M1 FVG within that block with a $2.50 stop. Same move, same outcome on price — but the refined entry turns a 2R trade into a 6R trade. <strong>Refinement is the highest-leverage skill in scalping</strong> because it multiplies R without requiring any additional predictive ability. The stop distance is the denominator of your entire career; shrink it with precision, not with hope.</p>
+<h4>The Refinement Process</h4>
+<p>When your higher-timeframe bias plus a sweep point to a zone, drop to M5, then M1, and locate the <em>exact</em> inefficiency inside the zone: the M1 FVG left by the displacement, or the single M1 candle (the order block) immediately preceding it. Prefer <strong>consequent encroachment</strong> — the 50% midpoint of the FVG — as your precise limit level; entries at the midpoint statistically fill often while preserving superior R. Place the order, walk away, let price come to you. If price never retraces and runs without you — fine. Missed trades cost nothing.</p>
+<h4>Freshness: Unmitigated vs Mitigated</h4>
+<p>A zone is <strong>fresh (unmitigated)</strong> if price has not returned to it since creation. Every revisit "mitigates" it — the orders resting there are partially consumed. First touch of a zone carries the strongest reaction probability; second touches are weaker; by the third touch the level is effectively retail support/resistance and unreliable. Rule: <strong>trade first touches only.</strong> If your FVG was already tapped during the same session, it is no longer a valid POI for a fresh entry — wait for a new displacement to create a new one.</p>
+<h4>Confluence Stacking</h4>
+<p>Each additional independent confluence justifies a tighter stop and larger conviction. Rank your setups by stacking: <em>session timing</em> (inside killzone — mandatory anyway), <em>liquidity event</em> (a genuine sweep — mandatory), <em>round number proximity</em> (sweep occurring at a $5/$10 level adds fuel), <em>PDH/PDL involvement</em> (raids of previous day levels are stronger than raids of mere intraday levels), <em>premium/discount alignment</em> (entry in the correct half of the dealing range), <em>overlap of FVG with OB</em> (an FVG nested inside an order block is a premium POI). A setup with 4+ confluences is an A+; with 2–3, reduced size; with fewer, no trade.</p>
+<h4>The Sizing Bonus</h4>
+<p>Here is the compounding secret of refinement: a tighter stop means <strong>the same dollar risk buys a larger position</strong>, so when the trade works, the refined entry earns multiples of what the sloppy entry earns on the identical price move. Precision doesn't just improve R:R — it increases position size at constant risk. This is why professionals obsess over entry mechanics while amateurs obsess over predictions.</p>`,
+keys:["Shrink the stop with precision (M1 FVG, consequent encroachment), never with hope","Trade only fresh, unmitigated zones — first touch only","Stack confluences: session + sweep + round numbers + PDH/PDL + premium/discount + FVG/OB overlap","A tighter stop also permits larger size at identical dollar risk — refinement compounds"],
+quiz:{q:"An FVG from this morning's London move was already touched once at 05:00. Valid entry zone now?",o:["Yes — mitigated zones are actually stronger","No — trade first touches only; wait for a fresh displacement and new FVG","Yes, but with double size"],a:1}},
+
+{id:"m3l4",mod:3,title:"Stops, Targets, Partials — The Geometry of a Scalp",
+text:`<h4>Stop Placement: Beyond the Evidence</h4>
+<p>Your stop is not a dollar amount — it is a <strong>hypothesis invalidation point</strong>. In Model A/B the hypothesis is "that wick was a liquidity raid and reversal." The trade is factually wrong only when price <em>trades beyond the raid's extreme</em> — so the stop lives just past the sweep wick, with a $0.50–$1.00 buffer for spread and micro-noise. Placing the stop "somewhere comfortable," or worse, at a round dollar distance from entry, disconnects the stop from the trade's logic. And the cardinal rule: <strong>never move a stop further away after entry.</strong> Widening a stop converts a defined small loss into an open-ended one and is the mechanism by which accounts die — one "let me give it room" event can erase twenty disciplined losses.</p>
+<h4>Target Logic: Internal then External</h4>
+<p>Targets follow the same liquidity map as entries. <strong>TP1</strong> = the nearest <em>internal</em> liquidity: the opposite Asia extreme, the London high/low, or a nearby equal-highs/lows pool — whichever the displacement is most likely to reach before pausing. <strong>Final target</strong> = the <em>external</em> draw on liquidity from your daily plan. This structure matches how price actually delivers: it moves pool to pool, so your partial sits at the first pool and your runner aims at the destination pool. Targeting arbitrary fixed distances (e.g., "always $4") ignores the map entirely.</p>
+<h4>Partials and Break-Even</h4>
+<p>Standard management: take <strong>50% at TP1</strong>, move the stop to break-even <em>only after</em> TP1 is banked and M1 structure supports it (a higher-low forms behind you for longs). Then trail the runner beneath each new M1 structure high until the draw is reached or structure breaks. The partial serves a psychological function as much as a mathematical one: banking a partial converts the trade's emotional temperature from anxiety to patience, which measurably improves decisions on the runner.</p>
+<h4>The 2R Filter</h4>
+<p>Before entry, measure: entry to stop vs entry to TP1. If TP1 offers <strong>less than 2R, the trade is rejected regardless of how beautiful it looks.</strong> The arithmetic: gold scalping costs (spread ~30 cents round trip, slippage, commissions) plus a realistic 45–55% win rate means sub-2R trades produce near-zero or negative expectancy even with decent trade selection. The 2R filter throws away maybe 30% of "setups" — and those are precisely the ones that churn your account.</p>
+<h4>What Winning Scalping Actually Looks Like</h4>
+<p>A professional gold scalper's week: 5–10 trades, half of them losses, two or three trades delivering 2–5R, one runner occasionally paying 6–8R, net positive expectancy with drawdowns that never threaten the account. It looks <em>boring</em>. The excitement — the $30 hunt, the revenge trade after a stop-out, the size-up after two wins — is exactly what the framework in Module 4 exists to prevent. The geometry of the scalp (tight refined stop, pool-based targets, partials, 2R filter) is where the mathematics of profitability either exists or doesn't; no psychological trick can rescue bad geometry.</p>`,
+keys:["Stop beyond the sweep wick + buffer — tied to trade logic, never a round distance","Never widen a stop after entry — this rule protects the account's existence","TP1 = nearest internal liquidity (50% partial); runner to the external draw","2R minimum to TP1 or the trade is rejected — the filter funds the edge"],
+quiz:{q:"TP1 offering only 1.3R on a visually beautiful setup — what do you do?",o:["Take it, it looks perfect","Reject it — below 2R the expectancy math fails after costs","Enter with double size to compensate"],a:1}},
+
+/* ---- MODULE 4 ---- */
+{id:"m4l1",mod:4,title:"The Risk Framework — Surviving Is the Strategy",
+text:`<h4>Fixed Fractional Sizing</h4>
+<p>Risk a <strong>fixed small fraction — 0.5% to 1% of the account — per trade</strong>, recalculated as the account changes. The mathematics of why: at 1% risk, a 10-loss streak (which every real scalper eventually experiences) costs ~9.6% of the account — uncomfortable but fully recoverable with modest gains. At 5% risk, the same streak costs ~40%, requiring a 67% gain just to break even — and the psychological damage of that drawdown destroys decision quality long before the math does. Scalping gold will hand you losing streaks; sizing determines whether a streak is a bad week or the end of the account.</p>
+<p><strong>Calculation discipline:</strong> position size = (Account × Risk%) ÷ (stop distance in dollars × value per dollar per lot). Example: $10,000 account, 1% risk = $100. Stop distance $4.00 → 0.25 standard lots. The stop is decided by the trade's structure (Lesson 3.4); <strong>size is derived from the stop, never the reverse.</strong> The moment you find yourself widening a stop so your preferred lot size "fits," the framework has already failed.</p>
+<h4>The Daily Loss Limit</h4>
+<p>The single most protective rule in scalping: <strong>stop for the day after two consecutive losses OR a -2% drawdown, whichever comes first.</strong> Rationale: gold scalp losses cluster — when the market isn't respecting the model (an unfamiliar regime day), losses arrive in packs, and each subsequent trade is taken by an increasingly compromised decision-maker. The daily limit cuts the tail off the loss distribution. It converts a potential -6% day into a -2% day. Professionals treat the daily stop as automatic and non-negotiable — many automate it: once triggered, the platform is closed, not minimised.</p>
+<h4>Weekly and Monthly Circuit Breakers</h4>
+<p>Extend the same logic up the timeframes: a -4% week triggers a full review before any further trading (journal every trade, identify whether losses were model-failures or execution-failures); a -8% month triggers a return to demo/replay until the statistics re-validate. These aren't pessimism — they are the mechanism that guarantees you <em>always survive to trade tomorrow with a clear head and full capital</em>.</p>
+<h4>Correlation and Exposure Rules</h4>
+<p>Even as a gold specialist: never run two correlated positions (e.g., long gold + short DXY) that secretly double your risk; never "add to a loser" (averaging down is the anti-framework — it concentrates risk exactly where your thesis is failing); and never increase size <em>during</em> a session based on early wins — size changes are a monthly, statistically-justified decision, not a mood.</p>`,
+keys:["0.5–1% fixed fractional risk per trade, recalculated as equity changes","Size is derived from the stop — never widen a stop to fit a desired lot size","Daily circuit breaker: 2 straight losses or -2%, then the platform closes","Streaks are inevitable; sizing decides if a streak is a bad week or the end"],
+quiz:{q:"You hit your second consecutive loss at 09:15. A textbook A+ Model B setup appears at 09:40. What do you do?",o:["Take it — the setup rules override everything","Take it at half size as a compromise","No trade — the daily circuit breaker is absolute; the setup is journaled for review"],a:2}},
+
+{id:"m4l2",mod:4,title:"Managing Live Trades — Decisions After the Entry",
+text:`<h4>The Management Problem</h4>
+<p>Most traders invest enormous effort into entries and then improvise everything after the fill. But a scalp's final outcome is decided <strong>after</strong> entry: in the seconds of a retrace against you, the decision at TP1, the temptation to exit a runner early. Pre-defined management rules remove these live decisions — you wrote them calmly, so in the storm you merely execute them.</p>
+<h4>Rule 1 — Never Widen a Stop</h4>
+<p>Reinforced from Lesson 3.4 because it is the account-killer: the stop beyond the sweep wick was placed when you were objective. Moving it "just a bit" after entry is a new trade — a larger, unplanned, emotionally-motivated trade — that you never would have taken pre-entry. If price approaches your stop, your analysis was wrong <em>or</em> the trade is simply in the statistical losing cohort. Both are handled by taking the loss.</p>
+<h4>Rule 2 — The 15-Minute Dead Trade Rule</h4>
+<p>A Model A/B scalp should reach TP1 or show clear directional progress within ~15 minutes of entry. If instead it stalls — drifting sideways between entry and stop, going nowhere — the displacement you traded has failed to continue, which contradicts the thesis. <strong>Cut dead trades at roughly break-even or small loss.</strong> Rationale: a stalled scalp is capital and, worse, <em>attention</em> locked up; the attention cost is real — dead trades cause traders to miss the next clean setup while staring at a zombie position.</p>
+<h4>Rule 3 — Partials, Then Structure Trailing</h4>
+<p>At TP1: bank 50%, stop to break-even once M1 structure confirms (a higher-low behind a long). Then trail the runner beneath each new M1 higher-low (or above each lower-high for shorts). This trails <em>structure</em>, not a fixed distance — the market is telling you where it is defending; you exit only when structure proves you wrong. Runners on gold's NY expansion frequently deliver 4–8R this way after a 2R TP1.</p>
+<h4>Rule 4 — Never Close a Winner Early Out of Fear</h4>
+<p>The runner's entire expectancy contribution comes from the occasional 5–8R delivery. Cutting every runner at +1.5R "to be safe" collapses the model's math: with a 50% win rate and average winner of 1.5R the system is barely profitable; with average winner of 3R it is robustly profitable — <em>same entries</em>. Fear-based early exits are, mathematically, the most expensive habit in scalping. The antidote is mechanical: partials satisfy the urge to lock profit; the runner is governed by structure, not feelings.</p>
+<h4>Rule 5 — One Trade at a Time</h4>
+<p>Scalping demands full attention. No hedging, no second position "as insurance," no watching two models at once. When a trade is live, it has your complete focus; when it's closed, you reset before the next. Split attention produces the sloppy executions that journals reveal as the biggest source of preventable losses.</p>`,
+keys:["Never widen a stop — moving it post-entry is an unplanned new trade","Dead trade rule: no progress in ~15 minutes → cut at break-even/small loss","TP1 → 50% partial → break-even → trail the runner beneath M1 structure","Early fear-based exits on runners destroy the model's expectancy — same entries, dead math"],
+quiz:{q:"Your runner is +2.8R and approaching the draw, but you feel nervous about giving back profit. Correct action?",o:["Close it immediately — feelings are data","Hold per plan: trail beneath the latest M1 higher-low; the runner's math depends on occasional 5–8R outcomes","Add size to 'make it count'"],a:1}},
+
+{id:"m4l3",mod:4,title:"The News Filter — Trading Around the Calendar",
+text:`<h4>Why News Is a Structural Hazard, Not a Trading Signal</h4>
+<p>High-impact events — NFP, CPI, FOMC rate decisions and statements, Powell pressers, PCE, GDP, ISM — do not merely move gold; they <strong>temporarily break the market's plumbing</strong>. Spreads blow from ~30 cents to $2–$5, liquidity vanishes (order books thin to near-empty), slippage fills your $100-risk stop at $180 of loss, and price gaps across your levels without touching them. During these minutes, technical models are not "challenged" — they are inapplicable, because the price is not being delivered algorithmically; it is being repriced in a panic between counterparties.</p>
+<h4>The Professional Protocol</h4>
+<p><strong>(1) The calendar is checked at the start of every trading day</strong> — before the market opens, mark every red-folder event and its exact time. Your session plan is built around them. <strong>(2) Flat 15 minutes before:</strong> no open positions into the release (this includes runners — reduce or exit). <strong>(3) No new entries for 15 minutes after:</strong> let the spike, the spread normalisation, and the first retracement complete. <strong>(4) Then trade the reaction:</strong> post-news, the model applies beautifully — the news spike frequently <em>is</em> the liquidity sweep, sweeping a session extreme in one violent candle, and the subsequent displacement + MSS is your standard trigger. You are trading the same model, just entered by a bigger sweep.</p>
+<h4>The Temptation to Trade the Spike</h4>
+<p>The single most expensive FOMO moment in gold trading is watching NFP spike $30 while you sit flat. Understand what "trading the spike" actually is: buying/selling into a book with no liquidity, at a spread that can exceed your entire target, against algorithms with millisecond latency. It is not trading; it is donating. The reaction trade 15–30 minutes later — sweep of the spike's extreme, displacement, MSS — captures the same move with functioning market conditions and a meaningful stop. Patience converts the hazard into one of the week's best setups.</p>
+<h4>Speaker Risk and Grey-Zone Events</h4>
+<p>Beyond red-folder data: scheduled Fed speakers, ECB commentary during London, and geopolitical headlines can produce mini-NFPs. Practical rules: <strong>scheduled</strong> speaker events get the same 15-minute buffer if gold is already extended; <strong>unscheduled</strong> geopolitical shocks (conflict headlines, emergency central-bank action) require immediate flatness regardless of your position, then a wait for normal spreads before re-engaging. Your platform's spread display is the objective judge: if the spread is more than ~3× normal, the market is not tradeable — step back until it normalises.</p>
+<h4>Building the Habit</h4>
+<p>Add two permanent checklist items: "Today's red events and times?" and "Am I flat 15 minutes before each?" — and in the journal, tag every trade that was within 30 minutes of a release. Over a season, the journal will show you exactly how much the filter saves. Most traders discover their worst 10 trades of the year were all news-window violations — after which the rule enforces itself.</p>`,
+keys:["News breaks the plumbing: spreads blow out, liquidity vanishes, slippage distorts stops","Protocol: mark the calendar, flat 15 min before, no new entries 15 min after","Trade the reaction — the news spike often IS the sweep; apply the model normally","If the spread is >3× normal, the market is not tradeable — wait for normalisation"],
+quiz:{q:"NFP hits at 08:30. The spike sweeps the London low violently at 08:31. When may you trade the reaction?",o:["Immediately — the sweep is a gift","After ~15 minutes, once spreads normalise, applying sweep/displacement/MSS to the reaction","Never — news days are banned entirely"],a:1}},
+
+/* ---- MODULE 5 ---- */
+{id:"m5l1",mod:5,title:"Advanced Multi-Timeframe Narratives — Reading the Day as a Story",
+text:`<h4>From Patterns to Narrative</h4>
+<p>Intermediate SMC traders identify patterns: a sweep here, an OB there. Advanced traders read a <strong>narrative</strong> — a continuous story of what the market is doing across timeframes, where each move fits into a larger sequence, and what the most probable <em>next chapter</em> is. The distinction matters because identical-looking M1 setups have completely different value depending on which chapter of the story they appear in.</p>
+<h4>The Weekly and Daily Frame</h4>
+<p>Begin the week by classifying its context: is gold in a weekly <strong>expansion</strong> (broad-range trending — sweeps get overridden, continuation dominates), a weekly <strong>consolidation</strong> (range-bound — sweeps of range extremes are prime fade territory), or at a weekly decision point (compressing between major levels — delivery days before a break)? The same London sweep is an A+ fade in consolidation and a trap in strong expansion. This is why advanced traders mark the <strong>weekly opening range</strong> and weekly highs/lows first — they set the regime that everything below must be interpreted within.</p>
+<h4>Daily Profiles</h4>
+<p>Intraday days also have recurring "profiles" worth recognising: the <strong>trend day</strong> (sweep at the open, then one-directional delivery all session — the worst day to fade, the best day to hold runners), the <strong>reversal day</strong> (the classic Model A day — Asia range swept and rejected), the <strong>range day</strong> (both extremes swept, no displacement either way — whipsaw, low participation), and the <strong>inside/consolidation day</strong> (price coiling within yesterday's range, building liquidity for the following day's expansion). Identifying the profile by ~05:00 NY tells you which model is even applicable today.</p>
+<h4>The Accumulation–Manipulation–Distribution Sequence</h4>
+<p>Underneath all profiles runs one master sequence: <strong>accumulation</strong> (range builds, orders gather — Asia), <strong>manipulation</strong> (the false move sweeps one side — the London or NY Judas swing), <strong>distribution/delivery</strong> (the true move travels to the draw — often completing in NY morning). Advanced scalping is largely the discipline of asking, at every moment, <em>"which phase am I in?"</em> — and only trading the transition from manipulation into distribution. Trading during accumulation is chop-losses; trading during distribution <em>late</em> is buying the end of the move. The profitable window is the specific handover between the two.</p>
+<h4>Anticipation vs Reaction</h4>
+<p>The advanced question is no longer "did a sweep happen?" but <strong>"where would liquidity be engineered today, and where would smart money want to transact?"</strong> Before the session: which pools are obvious (everyone sees them — good, that's the fuel)? Which side of the range would a manipulation need to reach to fill size for the likely delivery? Where is the unfilled imbalance that algorithms will want to rebalance? You form a map of the day's <em>probable script</em>, then wait to see which scenes actually play — reacting with the model when the script confirms, standing down when the day refuses to follow it. You are never married to the script; you are merely prepared for the two or three most likely ones.</p>`,
+keys:["Weekly regime (expansion/consolidation/decision) reinterprets every intraday setup","Daily profiles: trend day, reversal day, range day, consolidation day — each favours different behaviour","Master sequence: accumulation → manipulation → distribution; trade the handover","Anticipate the likely script(s) pre-session, react with the model only when confirmed"],
+quiz:{q:"A strong weekly expansion week. London sweeps Asia lows. How should this be read?",o:["Guaranteed fade — short the sweep as always","Caution: in expansion regimes sweeps get overridden — demand exceptional displacement or favour continuation with the trend","Ignore the weekly context entirely"],a:1}},
+
+{id:"m5l2",mod:5,title:"Time-Based Models — Statistical Windows on Gold",
+text:`<h4>Why Time Is a Confluence</h4>
+<p>Price-based analysis answers "where"; time-based analysis answers "when" — and on gold, "when" is nearly as predictive as "where." Gold's algorithmic delivery concentrates around specific clock times because that is when the institutional participants who move it are actually active: London banking flow from ~02:00 NY, the NY futures and equity open complex around 08:30–09:30 NY, and the fixed liquidity events around data releases. A perfect setup at 03:15 NY has a fundamentally different probability than the identical pattern at 12:30 NY. <strong>Time is the filter that tells you whether the machine is running at all.</strong></p>
+<h4>The Primary Windows</h4>
+<p><strong>Window 1 — London Open (02:00–05:00 NY):</strong> the manipulation window. Highest frequency of clean Asia-range sweeps and reversals. Model A's home. The sweet spot is often 02:30–04:30 — early enough for real flow, late enough for the Asia range to be fully formed. <strong>Window 2 — NY Morning (07:00–10:00 NY):</strong> the delivery window and second-manipulation window. Model B's home, with 07:00–09:30 the core. These two windows cover the overwhelming majority of gold's best scalping opportunities — which is precisely why this course restricts execution to them.</p>
+<h4>Secondary Observations</h4>
+<p>Worth knowing, not necessarily trading: the <strong>London fix</strong> (10:00 and 15:00 London / ~05:00 and 10:00 NY) produces a brief liquidity burst that sometimes serves as the ignition or completion of a move; the <strong>13:00–14:00 NY</strong> period occasionally delivers a "second wind" continuation after the morning; the <strong>Asia open (~18:00–20:00 NY)</strong> sets the initial range that tomorrow's map will use. Study these in your journal before ever trading them — observe first, act second.</p>
+<h4>Specialisation as an Edge</h4>
+<p>Here is the uncomfortable truth about mastery: trading <strong>one window, one model, one instrument</strong> for months builds pattern recognition that no generalist can match. The trader who has watched 200 consecutive London opens on gold knows the texture of a genuine sweep versus a fake one in a way that cannot be taught — only accumulated. The trader who trades London, NY, Asia, and three other pairs has a hundred shallow impressions instead. <strong>Choose your window (many gold scalpers thrive on London alone), trade it exclusively for 2–3 months, journal every session, and let compounding recognition do its work.</strong> You can always extend later; depth first, breadth later.</p>
+<h4>Time Filters in Practice</h4>
+<p>Mechanical rules to adopt: no Model A entries after 05:15 NY; no Model B entries after 10:30 NY; no entries in the first 2 minutes of either window (opening microstructure is noise); all entries must have occurred within 30 minutes of the triggering sweep. These time fences, combined with the 2R filter and the daily loss limit, form the "fences" that keep a scalper inside statistically favourable territory even on emotionally turbulent days.</p>`,
+keys:["Two execution windows: London open (02:00–05:00) and NY morning (07:00–10:00 NY)","Time tells you whether the institutional machine is running at all","Specialise in one window for months — depth of pattern recognition is the real edge","Hard time fences: no Model A after 05:15, no Model B after 10:30 NY"],
+quiz:{q:"The strongest reason to specialise in a single session window is…",o:["It allows trading with maximum leverage","Months of repeated observation in one window build pattern recognition generalists can't match","Other sessions are illegal to trade"],a:1}},
+
+{id:"m5l3",mod:5,title:"Journaling and Performance Metrics — Turning Trading into a Business",
+text:`<h4>Why the Journal Is the Edge</h4>
+<p>Your journal is the only objective record of whether your trading works. Memory is systematically dishonest: it overweights dramatic wins and losses, erases boring mistakes, and retroactively rewrites decisions. The journal replaces memory with data — and data reveals truths traders consistently don't want to see: that one model carries the account, that one session bleeds, that 80% of losses share a single cause. Without the journal you will "work on your trading" for years without ever finding the actual leak.</p>
+<h4>What to Record — Every Trade</h4>
+<p>Minimum fields: date, session, model (A/B), bias written <em>before</em> the trade, entry/stop/TP1/final target, planned R vs <strong>actual R achieved</strong>, MAE and MFE (the worst adverse and best favourable excursions — critical for calibrating stops and targets), checklist followed (Y/N), any deviation and why, screenshot before entry and at exit, and a one-line emotional state note. Ten honest fields per trade; two minutes of work; the foundation of everything below.</p>
+<h4>The Metrics That Matter</h4>
+<p><strong>Win rate:</strong> % of winners — know it but don't worship it (a 45% win rate with 3R winners is superior to 60% with 1R winners). <strong>Average R:</strong> mean R of winners vs mean R of losers — management quality shows up here. <strong>Expectancy:</strong> (Win% × AvgWin_R) − (Loss% × AvgLoss_R) — the single number describing your edge; anything consistently above ~+0.3R per trade is a professional-grade scalp edge. <strong>Profit factor:</strong> gross wins ÷ gross losses — above ~1.5 is solid, above 2.0 excellent for scalping. <strong>MAE distribution:</strong> if your winners routinely dip 80% toward your stop before working, your stops are too tight; if they never dip more than 30%, they may be too wide.</p>
+<h4>Slicing the Data</h4>
+<p>Aggregate numbers hide the truth; <strong>slices reveal it.</strong> Break every metric down by: model (A vs B), session (London vs NY), day of week, rule-adherence (trades where the checklist was fully followed vs violated), and confluence score. The near-universal discovery: <strong>rule-adherent trades are strongly profitable while rule-violating trades are net negative</strong> — the model works; the deviations don't. Traders who see this clearly in their own data develop genuine, self-generated discipline, because discipline stops being a virtue and becomes simple arithmetic.</p>
+<h4>The Review Cycle</h4>
+<p><strong>Daily (10 min):</strong> log every trade, note deviations. <strong>Weekly (45 min, non-negotiable):</strong> compute the metrics, review every losing trade for cause (model failure or execution failure?), identify the week's single biggest leak, write one specific improvement goal for next week. <strong>Monthly:</strong> re-validate the edge, review sizing appropriateness, and decide — honestly — whether the statistics justify continuing, adjusting, or scaling. This cycle is what converts a gambler with charts into an operator with a process.</p>`,
+keys:["Log every trade: bias, planned vs actual R, MAE/MFE, adherence, deviations","Expectancy = (Win% × AvgWin_R) − (Loss% × AvgLoss_R); target consistently ≥ +0.3R","Slice data by model, session, and rule-adherence — violations are usually the leak","Weekly review with one specific improvement goal beats daily vague reflection"],
+quiz:{q:"Your sliced journal shows rule-adherent trades average +0.5R while violations average -0.8R. The correct conclusion is…",o:["The model is broken — abandon it","The model works; execution discipline is the leak to fix — the path forward is enforcement, not redesign","Increase size immediately to amplify the +0.5R"],a:1}},
+
+{id:"m5l4",mod:5,title:"Backtesting and Building Your Edge — Validation Before Capital",
+text:`<h4>Why You Must Validate It Yourself</h4>
+<p>This course gives you the models; the models are worthless to you until <strong>your own data</strong> proves they work — in your hands, on your broker's feed, at your hours, with your execution quality. Borrowed conviction collapses at the first losing streak; earned conviction — built from 200 personally-traced sessions — holds. That difference in conviction is precisely what separates traders who execute the plan through a drawdown from those who abandon a working system after three losses.</p>
+<h4>The Backtesting Protocol</h4>
+<p><strong>Tool:</strong> TradingView replay or MT5 strategy tester with visual mode — anything that lets you advance bar-by-bar while hiding the future. <strong>Sample:</strong> minimum <strong>100 London sessions and 100 NY sessions</strong> — roughly 8–10 weeks of trading days, executed over 4–6 weeks of disciplined replay work. Fewer than ~200 observations and your statistics are noise; a single hot streak can masquerade as an edge. <strong>Procedure per session:</strong> mark the Asia range, write the bias first, advance bar-by-bar, log every setup that meets the model's full criteria — including the ones you would emotionally have skipped — with entry/stop/targets/MAE/MFE, and the honest outcome per the mechanical rules (no hindsight adjustments, no "I would have exited better").</p>
+<h4>What to Compute</h4>
+<p>From the replay log, calculate per model and per session: win rate, average winner R, average loser R, expectancy, profit factor, maximum losing streak, maximum drawdown in R, and performance by hour within each window. Then stress-test: apply the 2R filter and the confluence scoring — does filtering improve expectancy? Almost always it does, and now you have <em>your own</em> evidence for the fences rather than rules taken on faith.</p>
+<h4>The Demo-to-Live Ladder</h4>
+<p>Never jump from backtest to full size. The validated ladder: <strong>(1) Replay</strong> — statistics established. <strong>(2) Demo live</strong> — 4+ weeks proving you can execute the model in real time (execution and psychology, not the model, are what get tested here). <strong>(3) Live micro size</strong> — 0.01 lots or minimal size for 4+ weeks; the goal is experiencing <em>real money emotions</em> at trivial cost. <strong>(4) Scale gradually</strong> — only after a statistically meaningful live sample (40+ trades) matches the replay statistics. Each rung exists because a failure at any level is cheap, while a failure at full size is catastrophic.</p>
+<h4>The Final Principle</h4>
+<p>After all of this, the deepest lesson of the course: <strong>the edge is not the model. The edge is the model plus you, executing it without deviation, sized to survive, over a large number of trades.</strong> The model is maybe 30% of the outcome; execution, risk, and psychology are the other 70%. Gold will keep offering its sweeps and its Judas swings every single session for years. The traders who extract from that stream are not the ones who know the most patterns — they are the ones who run one refined model, inside two windows, with unbreakable risk rules, and let arithmetic do the rest over hundreds of repetitions. That is the entire business. Now go build your sample.</p>`,
+keys:["Validate with 200+ personally replayed sessions before risking capital — borrowed conviction fails","Log every valid setup honestly, including skipped ones and mechanical outcomes","Ladder: replay → demo → micro live → gradual scale, with statistical gates between rungs","Edge = model + flawless execution + survivable sizing + hundreds of repetitions"],
+quiz:{q:"What converts this course's models into YOUR edge?",o:["Memorising the lessons thoroughly","200+ personally backtested sessions plus live-validated execution of the rules without deviation","Finding a signal group that confirms entries"],a:1}}
+];
+const MODULE_TITLES={1:"Module 1 — Foundations: The Character of Gold",2:"Module 2 — The Gold-Specific Playbook",3:"Module 3 — Entry Models & Execution",4:"Module 4 — Risk & Trade Management",5:"Module 5 — Advanced Mastery"};
+
+/* ================= STATE ================= */
+let done=JSON.parse(localStorage.getItem("ga_done")||"[]");
+const save=()=>localStorage.setItem("ga_done",JSON.stringify(done));
+const isDone=id=>done.includes(id);
+
+/* ================= NAV ================= */
+function go(page,lessonId){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+page).classList.add("active");
+  document.querySelectorAll("#navlinks a").forEach(a=>a.classList.toggle("active",a.dataset.page===page||(page==="lesson"&&a.dataset.page==="curriculum")));
+  window.scrollTo(0,0);
+  if(page==="curriculum")renderCurriculum();
+  if(page==="lesson")renderLesson(lessonId);
+}
+
+/* ================= CURRICULUM ================= */
+function renderCurriculum(){
+  const idx=LESSONS.findIndex(l=>!isDone(l.id));
+  let html="";
+  for(const m of[1,2,3,4,5]){
+    const ls=LESSONS.filter(l=>l.mod===m);
+    html+=`<div class="module"><div class="module-head" onclick="this.parentElement.classList.toggle('closed')">${MODULE_TITLES[m]}</div>`;
+    ls.forEach(l=>{
+      const pos=LESSONS.indexOf(l);
+      let cls,label;
+      if(isDone(l.id)){cls="done";label="✓ Complete";}
+      else if(pos===idx){cls="open";label="▶ Start";}
+      else{cls="locked";label="🔒 Locked";}
+      html+=`<div class="lesson-row" ${cls!=="locked"?`onclick="go('lesson','${l.id}')"`:""}><span class="title">${pos+1}. ${l.title}</span><span class="status ${cls}">${label}</span></div>`;
+    });
+    html+="</div>";
+  }
+  document.getElementById("modules").innerHTML=html;
+  document.getElementById("progressText").textContent=`${done.length} / ${LESSONS.length} lessons complete`;
+  document.getElementById("progressFill").style.width=(done.length/LESSONS.length*100)+"%";
+}
+
+/* ================= LESSON ================= */
+function renderLesson(id){
+  const l=LESSONS.find(x=>x.id===id),pos=LESSONS.indexOf(l);
+  const prev=LESSONS[pos-1];
+  if(prev&&!isDone(prev.id)){
+    document.getElementById("lessonContent").innerHTML=`<div class="locked-msg">🔒 This lesson is locked. Complete "${prev.title}" first.</div><button class="btn" onclick="go('curriculum')">Back to Curriculum</button>`;
+    return;
+  }
+  document.getElementById("lessonContent").innerHTML=`
+    <div class="lesson-body">
+      <h2>${pos+1}. ${l.title}</h2>
+      <div class="lesson-meta">${MODULE_TITLES[l.mod]} · Lesson ${pos+1} of ${LESSONS.length}</div>
+      <div class="lesson-text">${l.text}
+        <div class="keypoints"><strong>KEY TAKEAWAYS</strong><ul>${l.keys.map(k=>`<li>${k}</li>`).join("")}</ul></div>
+      </div>
+      <div class="quiz"><h3>Knowledge Check</h3>
+        <p><strong>${l.quiz.q}</strong></p>
+        ${l.quiz.o.map((o,i)=>`<label><input type="radio" name="quiz" value="${i}">${o}</label>`).join("")}
+        <div class="feedback" id="feedback"></div>
+        <button class="btn" style="margin-top:12px" onclick="submitQuiz('${l.id}')">Submit Answer</button>
+      </div>
+      <div class="lesson-nav">
+        ${pos>0?`<button class="btn btn-outline" onclick="go('lesson','${LESSONS[pos-1].id}')">← Previous</button>`:"<span></span>"}
+        ${pos<LESSONS.length-1?`<button class="btn" id="nextBtn" ${isDone(l.id)?"":"style='opacity:.4;pointer-events:none'"} onclick="go('lesson','${LESSONS[pos+1].id}')">Next Lesson →</button>`:`<button class="btn" id="nextBtn" ${isDone(l.id)?"":"style='opacity:.4;pointer-events:none'"} onclick="go('curriculum')">Finish Course 🎉</button>`}
+      </div>
+    </div>`;
+  window.currentLesson=l;
+}
+function submitQuiz(id){
+  const sel=document.querySelector('input[name="quiz"]:checked');
+  const fb=document.getElementById("feedback");
+  if(!sel){fb.textContent="Please select an answer first.";fb.className="feedback wrong";return;}
+  if(+sel.value===window.currentLesson.quiz.a){
+    fb.textContent="✓ Correct — lesson complete, next lesson unlocked.";fb.className="feedback correct";
+    if(!isDone(id)){done.push(id);save();}
+    document.getElementById("nextBtn").style.opacity="1";document.getElementById("nextBtn").style.pointerEvents="auto";
+  }else{
+    fb.textContent="✗ Not quite — review the lesson and try again.";fb.className="feedback wrong";
+  }
+}
+</script>
+</body>
+</html>
